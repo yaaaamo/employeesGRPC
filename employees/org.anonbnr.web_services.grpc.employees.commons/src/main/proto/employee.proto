@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+
+package com.example.grpc;
+
+message Empty {}
+
+message Employee {
+	int64 id = 1;
+	string name = 2;
+	string role = 3;
+	string email = 4;
+}
+
+message EmployeeId {
+    int64 id = 1;
+}
+
+message EmployeeList {
+    repeated Employee employees = 1;
+}
+
+message EmployeeCount {
+    int32 count = 1;
+}
+
+service EmployeeService {
+    rpc getAllEmployees (Empty) returns (EmployeeList);
+    rpc getEmployeeCount (Empty) returns (EmployeeCount);
+    rpc getEmployeeById (EmployeeId) returns (Employee);
+    rpc addEmployee (Employee) returns (Employee);
+    rpc deleteEmployeeById (EmployeeId) returns (Empty);
+    rpc updateEmployee (Employee) returns (Employee);
+}
